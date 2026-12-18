@@ -105,7 +105,7 @@ const EN={
  lName:"Name",lMail:"Your email address",lMsg:"Your message",send:"Send",
  fine:"We use your name, email and message only to reply to you. Details are in the <a href=\"privacy.html\">Privacy Policy</a>.",
  eName:"Please enter your name.",eMail:"Please enter a valid email address.",eMsg:"Please write your message (at least 10 characters).",
- ok:"Thanks! Your message reached us, and we\u2019ll reply to your email.",fail:"We couldn\u2019t send your message right now. Please try again in a moment.",wait:"Sending\u2026",
+ ok:"Thanks! Your message reached us, and we\u2019ll reply to your email.",fail:"We couldn\u2019t send your message right now. Please try again in a moment, or email us at wahj.support@gmail.com.",wait:"Sending\u2026",
  liAria:"Wahj on LinkedIn",privacy:"Privacy Policy",copy:"\u00a9 2026 Wahj. All rights reserved."
 };
 const AR={title:document.title,desc:document.querySelector('meta[name=description]').content};
@@ -113,7 +113,7 @@ const keyed=a=>[...document.querySelectorAll('['+a+']')];
 keyed('data-i18n').forEach(el=>AR[el.dataset.i18n]=el.textContent);
 keyed('data-i18n-html').forEach(el=>AR[el.dataset.i18nHtml]=el.innerHTML);
 keyed('data-i18n-aria').forEach(el=>AR[el.dataset.i18nAria]=el.getAttribute('aria-label'));
-Object.assign(AR,{eName:"اكتب اسمك.",eMail:"اكتب بريدًا إلكترونيًا صحيحًا.",eMsg:"اكتب رسالتك (١٠ أحرف على الأقل).",ok:"وصلتنا رسالتك. بنرد عليك على بريدك.",fail:"تعذّر إرسال الرسالة الآن. جرّب مرة ثانية بعد قليل.",wait:"جاري الإرسال…"});
+Object.assign(AR,{eName:"اكتب اسمك.",eMail:"اكتب بريدًا إلكترونيًا صحيحًا.",eMsg:"اكتب رسالتك (١٠ أحرف على الأقل).",ok:"وصلتنا رسالتك. بنرد عليك على بريدك.",fail:"تعذّر إرسال الرسالة الآن. جرّب مرة ثانية بعد قليل، أو راسلنا على wahj.support@gmail.com",wait:"جاري الإرسال…"});
 const langBtn=document.getElementById('lang');
 function setLang(l){
  const T=l==='en'?EN:AR,h=document.documentElement;
