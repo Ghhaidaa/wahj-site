@@ -132,9 +132,9 @@ langBtn.addEventListener('click',()=>{const l=document.documentElement.lang==='e
  try{const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.set('lang',l);history.replaceState(null,'',u)}}catch(e){}});
 setLang(document.documentElement.lang==='en'?'en':'ar');
 
-/* Contact form: sent through Web3Forms, which emails it to Wahj's support address.
-   The access key is public by design (it only allows sending to that address). */
-const ACCESS_KEY='1cac9b28-aa5a-48ac-be97-1a51c2efedc6';
+/* Contact form: sent through Formspree, which emails it to Wahj's support address.
+   The form address is public by design (it can only deliver to that address). Formspree replies go to the sender's email. */
+const FORM_URL='https://formspree.io/f/xyejdqwg';
 const form=document.getElementById('contact-form'),msgEl=document.getElementById('cmsg'),opened=Date.now();
 const say=(key,state,field)=>{msgEl.textContent=(document.documentElement.lang==='en'?EN:AR)[key];msgEl.dataset.state=state||'';
  [...form.querySelectorAll('input,textarea')].forEach(f=>f.setAttribute('aria-invalid',f===field?'true':'false'));if(field)field.focus()};
@@ -148,9 +148,8 @@ form.addEventListener('submit',async e=>{
  if(f.botcheck.checked||Date.now()-opened<3000){say('ok','ok');form.reset();return} /* bots: look successful, send nothing */
  btn.disabled=true;btn.setAttribute('aria-busy','true');say('wait','wait');
  try{
-  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:ACCESS_KEY,subject:'\u0631\u0633\u0627\u0644\u0629 \u062c\u062f\u064a\u062f\u0629 \u0645\u0646 \u0645\u0648\u0642\u0639 \u0648\u0647\u062c',from_name:'Wahj website',name,email,replyto:email,message})});
-  const d=await r.json().catch(()=>null);
-  if(d&&d.success===true){form.reset();say('ok','ok')}else say('fail','error');
+  const r=await fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'\u0631\u0633\u0627\u0644\u0629 \u062c\u062f\u064a\u062f\u0629 \u0645\u0646 \u0645\u0648\u0642\u0639 \u0648\u0647\u062c',name,email,message})});
+  if(r.ok){form.reset();say('ok','ok')}else say('fail','error');
  }catch(err){say('fail','error')}
  btn.disabled=false;btn.removeAttribute('aria-busy');
 });

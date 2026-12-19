@@ -26,7 +26,7 @@ The four cards show their subject at rest and open on hover, focus or tap (on ph
 
 ## Forms
 - **Launch list:** posts to a MailerLite embedded form (double opt-in, Google reCAPTCHA, loaded only when someone starts typing). The IDs in the page are public form identifiers, not secrets.
-- **Contact:** posts to Web3Forms with a public access key. Web3Forms currently blocks the `.link` domain ending, so this form cannot send until they allow `wahj.link` or the service is replaced.
+- **Contact:** posts to a Formspree form (free plan, 50 messages a month) that emails the support address. The form address in the page is public. Replies go to the sender's email.
 
 ## Preview locally
 Open `index.html` in a browser, or run `python3 -m http.server` in this folder. The sign-up's reCAPTCHA may not load from `localhost`.
