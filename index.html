@@ -268,6 +268,10 @@ footer .copy{margin-inline-start:auto}
 /* language switch */
 .lang{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:38px;padding:0 14px;border:2px solid var(--line);border-radius:99px;background:none;color:var(--text);font:600 .95rem "IBM Plex Sans Arabic",-apple-system,"Segoe UI",sans-serif;cursor:pointer;transition:border-color .2s,color .2s}
 .lang:hover{border-color:var(--khuzama);color:var(--khuzama)}
+.visits{display:inline-flex;align-items:center;gap:6px;color:var(--sec);font:500 .85rem "IBM Plex Sans Arabic",-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.visits svg{width:16px;height:16px;opacity:.8}
+.visits[hidden]{display:none}
+@media (max-width:480px){.visits svg{display:none}.visits{font-size:.78rem}header .wrap{gap:10px}.btn{white-space:nowrap}}
 html.i18n-wait body{visibility:hidden}
 /* English reads left to right: mirror the pieces that are placed by left/right */
 [dir=ltr] .c1{right:auto;left:-26%}
@@ -345,6 +349,7 @@ html:not([lang=en]) .only-en,html[lang=en] .only-ar{display:none}
   <a class="brand" href="#top"><img src="data:image/webp;base64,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" alt=""><span data-i18n="brand">وهج</span></a>
   <nav aria-label="أقسام الصفحة" data-i18n-aria="nav"><a href="#features" data-i18n="navFeatures">المميزات</a><a href="#how" data-i18n="navHow">كيف تنور</a><a href="#story" data-i18n="navStory">قصتنا</a><a href="#faq" data-i18n="navFaq">أسئلة</a></nav>
   <a class="btn" href="contact.html" data-i18n="contact">تواصل معنا</a>
+  <span class="visits" id="visits" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="visits-n"></span></span>
   <button class="lang" type="button" id="lang" lang="en" aria-label="Switch to English">EN</button>
 </div></header>
 
@@ -579,6 +584,22 @@ notify.addEventListener('submit',async e=>{
  btn.disabled=false;btn.removeAttribute('aria-busy');
 });
 notify.elements.email.addEventListener('input',()=>{const m=notify.querySelector('.nmsg');m.textContent='';m.dataset.state='';notify.elements.email.setAttribute('aria-invalid','false')});
+</script>
+<script>
+/* Total visit counter (homepage only). Shows one number; the count is kept by a Netlify Function.
+   The browser remembers it already counted (localStorage), so it counts once per browser. */
+(function(){
+var API='https://wahj-counter.netlify.app/.netlify/functions/visits';
+if(!API)return;
+var box=document.getElementById('visits'),n=document.getElementById('visits-n'),done=false;
+try{done=!!localStorage.getItem('wahj-counted')}catch(e){}
+function label(){box.setAttribute('aria-label',document.documentElement.lang==='en'?'Total visits':'إجمالي الزيارات')}
+fetch(API,{method:done?'GET':'POST'}).then(function(r){return r.json()}).then(function(d){
+ n.textContent=Number(d.total).toLocaleString('en');label();box.hidden=false;
+ if(!done){try{localStorage.setItem('wahj-counted','1')}catch(e){}}
+}).catch(function(){});
+document.getElementById('lang').addEventListener('click',label);
+})();
 </script>
 </body>
 </html>
