@@ -25,7 +25,7 @@ The four cards show their subject at rest and open on hover, focus or tap (on ph
 - All motion stops when the visitor has Reduce Motion turned on.
 
 ## Forms
-- **Launch list:** posts to a MailerLite embedded form (double opt-in, Google reCAPTCHA, loaded only when someone starts typing). The IDs in the page are public form identifiers, not secrets.
+- **Launch list:** posts to a MailerLite embedded form, meant to add subscribers to "Wahj Launch Updates" directly (single opt-in, no confirmation email), with Google reCAPTCHA (loaded only when someone starts typing). The IDs in the page are public form identifiers, not secrets. Whether a confirmation email is actually sent is controlled by that form's (and its group's) own setting in the MailerLite dashboard, not by this page's code - see the comment above `SIGNUP_URL` in `index.html`.
 - **Contact:** posts to a Formspree form (free plan, 50 messages a month) that emails the support address. The form address in the page is public. Replies go to the sender's email.
 
 ## Preview locally

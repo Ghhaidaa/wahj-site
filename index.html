@@ -543,8 +543,10 @@ openCard(cardEls[0]);
 cardsEl.addEventListener('scroll',()=>requestAnimationFrame(markDot),{passive:true});
 if(phoneRow.matches)cardEls.forEach(c=>c.classList.add('in','done'));
 
-/* Launch sign-up: posts the address to Wahj's MailerLite form (double opt-in, reCAPTCHA).
-   The Google reCAPTCHA script loads only when someone starts filling in the form. Nothing else is sent or stored on this site. */
+/* Launch sign-up: posts the address to Wahj's MailerLite form, meant as single opt-in (added to
+   "Wahj Launch Updates" right away, no confirmation email) - that's set on the form/group itself in
+   MailerLite's dashboard, not something this request can control. The Google reCAPTCHA script loads
+   only when someone starts filling in the form. Nothing else is sent or stored on this site. */
 const SIGNUP_URL='https://assets.mailerlite.com/jsonp/2876014/forms/207188493793756555/subscribe';
 const RECAPTCHA_KEY='6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD';
 const notify=document.getElementById('notify'),capSlot=document.getElementById('ncap');
@@ -575,7 +577,7 @@ notify.addEventListener('submit',async e=>{
  try{
   const r=await fetch(SIGNUP_URL,{method:'POST',body:new URLSearchParams({'fields[email]':email,'ml-submit':'1','anticsrf':'true','ajax':'1','g-recaptcha-response':token})});
   const d=await r.json().catch(()=>null);
-  if(d&&d.success===true){f.value='';say('تم! أرسلنا لك رسالة تأكيد. افتحها وأكّد تسجيلك.',0,'nOk','ok')}
+  if(d&&d.success===true){f.value='';say('تم! انضميت لقائمة انتظار وهج 🌟 بيوصلك إيميل اول ما يكون التطبيق جاهز.',0,'nOk','ok')}
   else if(d&&d.message&&/recaptcha/i.test(d.message)){say('أكّد أنك لست روبوتًا أولًا.',0,'nCap','error')}
   else if(d&&d.errors&&d.errors.fields&&d.errors.fields.email){say('اكتب بريدًا إلكترونيًا صحيحًا.',0,'nBad','error')}
   else say('تعذّر التسجيل الآن. جرّب مرة ثانية بعد قليل.',0,'nFail','error');
