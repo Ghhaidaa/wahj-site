@@ -48,7 +48,16 @@ header .btn{margin-inline-start:auto;padding:6px 22px;font-size:.95rem}
 /* hero */
 .hero{overflow:hidden;overflow:clip;background:radial-gradient(65% 55% at 78% 42%,rgba(110,63,138,.5),transparent 70%),radial-gradient(50% 40% at 10% 0%,rgba(198,167,230,.10),transparent 70%)}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;padding-block:40px 56px;min-height:calc(100svh - 68px)}
-.soon{display:inline-block;background:var(--card);color:var(--text);border-radius:99px;padding:6px 20px;font-weight:600;margin-bottom:22px}
+.soon{display:inline-flex;align-items:center;gap:10px;min-height:44px;background:linear-gradient(180deg,rgba(198,167,230,.20),rgba(198,167,230,.09));color:var(--text);border:1px solid rgba(198,167,230,.42);border-radius:99px;padding:8px 18px;font-weight:600;line-height:1.4;text-decoration:none;margin-bottom:22px;transition:background-color .2s,border-color .2s}
+.soon:hover{border-color:var(--khuzama);background-color:rgba(198,167,230,.12)}
+.soon:focus-visible{outline:3px solid var(--khuzama);outline-offset:3px}
+.soon svg{flex:none;display:block}
+.soon .spark{color:var(--gold)}
+.soon .go{color:var(--khuzama);transition:translate .2s}
+[dir=ltr] .soon .go{scale:-1 1}
+.soon:hover .go{translate:-3px 0}
+[dir=ltr] .soon:hover .go{translate:3px 0}
+@media (prefers-reduced-motion:reduce){.soon,.soon .go{transition:none}}
 h1 em{font-style:normal;color:var(--gold)}
 .hero p{font-size:1.3rem;max-width:26em;margin-block:18px 34px}
 .actions{display:flex;flex-wrap:wrap;gap:16px}
@@ -356,7 +365,7 @@ html:not([lang=en]) .only-en,html[lang=en] .only-ar{display:none}
 <main id="top">
 <section class="hero"><div class="wrap">
   <div>
-    <a class="soon" href="https://apps.apple.com/app/id6841988351" target="_blank" rel="noopener" data-i18n="soon">متوفر الآن على App Store</a>
+    <a class="soon" href="https://apps.apple.com/app/id6841988351" target="_blank" rel="noopener"><svg class="spark" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0Q13.400 10.600 24 12Q13.400 13.400 12 24Q10.600 13.400 0 12Q10.600 10.600 12 0Z"/></svg><span data-i18n="soon">متوفر الآن على App Store</span><svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
     <h1 data-i18n-html="h1">كل عادة تقرّبك<br>من <em>نجمتك</em></h1>
     <p data-i18n="heroP">تطبيق عادات للآيفون. خلّص عادتك، اكسب نقاطك، وشوف سمائك تلمع</p>
     <div class="actions"><a class="btn" href="#features" data-i18n="discover">اكتشف وهج</a><a class="btn ghost" href="#story" data-i18n="ourTale">عن وهج</a><a class="btn ghost" href="#notify" data-i18n="notifyBtn">انضم لنشرة وهج</a></div>
